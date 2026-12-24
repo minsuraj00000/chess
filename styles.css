@@ -998,16 +998,6 @@ button { font-family: inherit; cursor: pointer; }
   padding: 13px 18px;
   border-radius: var(--radius-md);
 }
-.settings-link {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  margin: 14px auto 0;
-  background: none; border: none;
-  color: var(--muted);
-  font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  padding: 6px 14px; border-radius: var(--radius-sm);
-  transition: color .2s ease;
-}
-.settings-link:hover { color: var(--accent); }
 
 /* ==========================================================
    SETTINGS MODAL
@@ -1140,4 +1130,142 @@ button { font-family: inherit; cursor: pointer; }
   .names-grid { grid-template-columns: 1fr; }
   .home-card { padding: 18px 16px 14px; }
   .resume-btn span { font-size: .75rem; }
+}
+
+/* ==========================================================
+   v1.2 POLISH — home topbar, card head, mode cards, controls
+   ========================================================== */
+.home-view {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 22px 26px;
+}
+.home-topbar {
+  width: min(1180px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 6px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.home-brand { margin-bottom: 0; }
+.home-inner { align-items: stretch; }
+.home-hero { display: flex; flex-direction: column; }
+.home-tag { margin: auto 0 22px; padding-top: 22px; max-width: 46ch; }
+
+/* --- Professional card --- */
+.home-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 34px 90px rgba(0, 0, 0, .6),
+    0 0 54px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.home-card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent-2) 50%, var(--orb-b) 75%, transparent);
+}
+.home-card-head {
+  display: flex; align-items: center; gap: 13px;
+  padding: 2px 2px 13px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.home-card-head-icon {
+  flex: 0 0 auto;
+  width: 48px; height: 48px;
+  border-radius: 13px;
+  display: grid; place-items: center;
+  font-size: 26px; line-height: 1;
+  color: var(--accent);
+  background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 16%, transparent);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.home-card-title { font-size: 1.05rem; font-weight: 800; letter-spacing: .05em; }
+.home-card-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; letter-spacing: .01em; }
+.home-section { margin-bottom: 13px; }
+.home-section + .home-section { border-top: 1px solid var(--panel-border); padding-top: 13px; }
+
+/* --- Mode cards --- */
+.mode-row { gap: 12px; }
+.mode-card {
+  position: relative;
+  gap: 8px;
+  padding: 17px 12px 13px;
+  background: linear-gradient(168deg, rgba(255,255,255,.025), rgba(4,7,17,.55) 55%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.mode-card > svg {
+  padding: 11px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--panel-border);
+  transition: all .25s ease;
+}
+.mode-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--panel-border-strong);
+  color: var(--text);
+  box-shadow: 0 16px 36px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.mode-card:hover > svg { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+.mode-card.is-active {
+  background:
+    radial-gradient(130% 120% at 50% -10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 62%),
+    linear-gradient(168deg, rgba(255,255,255,.04), rgba(4,7,17,.6) 60%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 20px 46px -14px color-mix(in srgb, var(--accent) 55%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+.mode-card.is-active > svg {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.mode-tag {
+  position: absolute; top: 9px; right: 9px;
+  font-size: .48rem; font-weight: 800; letter-spacing: .18em;
+  color: var(--muted);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.mode-card.is-active .mode-tag {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* --- Start button sheen --- */
+.btn-xl { position: relative; overflow: hidden; isolation: isolate; }
+.btn-xl::after {
+  content: "";
+  position: absolute; top: -80%; bottom: -80%; width: 52px; left: -130px;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent);
+  transform: skewX(-18deg);
+  animation: sheen 3.2s cubic-bezier(.4, 0, .2, 1) infinite;
+  pointer-events: none;
+}
+@keyframes sheen { 0%, 55% { left: -130px; } 100% { left: 140%; } }
+@media (prefers-reduced-motion: reduce) { .btn-xl::after { animation: none; } }
+
+/* --- Game controls: icon-only on phones --- */
+@media (max-width: 760px) {
+  .controls-card .controls-row { flex-wrap: nowrap; gap: 8px; }
+  .controls-card .controls-row .btn { flex: 1 1 0; justify-content: center; padding: 12px 8px; }
+  .controls-card .controls-row .btn svg { width: 20px; height: 20px; }
+  .controls-card .btn-text { display: none; }
+}
+
+/* --- Mobile home polish --- */
+@media (max-width: 560px) {
+  .home-topbar { padding: 2px 2px 8px; }
+  .home-card-head-icon { width: 42px; height: 42px; font-size: 22px; }
 }
