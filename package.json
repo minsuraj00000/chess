@@ -1,0 +1,14 @@
+{
+  "name": "neon-chess",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "perft": "tsc -p tsconfig.test.json && node dist-test/test/perft.js",
+    "test": "npm run build && npm run perft && node test/rules.mjs && node test/ai.mjs && node test/save-resume.mjs && node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9"
+  }
+}
